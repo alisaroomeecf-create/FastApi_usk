@@ -6,8 +6,8 @@ app = FastAPI()
 
 @app.get("/")
 def root():
-    data={"message":"Hello Aboba.com"}
-    json_data=jsonable_encoder(data)
+    data = {"message": "Hello Aboba.COM"}
+    json_data = jsonable_encoder(data)
     return JSONResponse(content=json_data)
 
 
@@ -34,6 +34,25 @@ def root_text():
 def root_html():
     return "<h1>Hello html</h1>"
 
+@app.get("/users/admin")
+def users2():
+    return {"Hello":"Admin"}
+
+@app.get("/users/{age}")
+def users(age:int):
+    return {"user_age":age}
+
+@app.get("/users/{name}")
+def users(name:str):
+    return {"user_name":name}
+
 @app.get("/users/{id}")
 def get_user(id: int):
     return {"id_users":id}
+
+@app.get("/users/{name}/{age}")
+def users(name:str,age:int):
+    return {"user_name":name,"user_age":age}
+
+
+
