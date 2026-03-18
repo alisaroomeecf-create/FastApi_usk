@@ -78,9 +78,9 @@ def new():
     return FileResponse("public/index.html")
 
 @app.post("/hello")
-def hello(people:list[Person]):
+def hello(people: Person ):
 
-        return {"massage":people}
+        return {"massage":f"Hello,{people.name}! Language: {people.language}" }
 
 
 
